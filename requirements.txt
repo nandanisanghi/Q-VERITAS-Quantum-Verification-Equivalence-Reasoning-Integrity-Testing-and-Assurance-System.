@@ -1,0 +1,12 @@
+numpy>=1.24
+scipy>=1.10
+sympy>=1.12
+z3-solver>=4.12
+qiskit>=1.0
+qiskit-qasm3-import
+pyzx>=0.8
+fastapi>=0.100
+uvicorn>=0.23
+pytest>=7
+
+# optional (native wheels; may be blocked by Windows Application Control): mqt.qcec

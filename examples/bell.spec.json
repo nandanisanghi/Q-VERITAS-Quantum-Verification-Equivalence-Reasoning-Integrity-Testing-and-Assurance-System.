@@ -1,0 +1,38 @@
+{
+ "name": "bell",
+ "num_qubits": 2,
+ "description": "Maximally entangled two-qubit state",
+ "properties": [
+  {
+   "type": "state",
+   "input": "00",
+   "expected": {
+    "00": "1/sqrt(2)",
+    "11": "1/sqrt(2)"
+   }
+  },
+  {
+   "type": "distribution",
+   "input": "00",
+   "expected": {
+    "00": 0.5,
+    "11": 0.5
+   }
+  },
+  {
+   "type": "entanglement",
+   "input": "00",
+   "subsystem": [
+    0
+   ],
+   "expect": "entangled"
+  },
+  {
+   "type": "probability",
+   "input": "00",
+   "outcome": "01",
+   "op": "==",
+   "value": 0
+  }
+ ]
+}

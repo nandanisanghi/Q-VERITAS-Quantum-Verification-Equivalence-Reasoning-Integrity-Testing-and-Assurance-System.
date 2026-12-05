@@ -1,0 +1,32 @@
+{
+ "name": "cuccaro3",
+ "num_qubits": 8,
+ "description": "For all a, b in [0, 2^w): b <- (a+b) mod 2^w, z <- z XOR carry, a and ancilla restored",
+ "properties": [
+  {
+   "type": "classical_function",
+   "registers": {
+    "a": [
+     1,
+     2,
+     3
+    ],
+    "b": [
+     4,
+     5,
+     6
+    ],
+    "z": [
+     7
+    ]
+   },
+   "ancillas": [
+    0
+   ],
+   "mapping": {
+    "b": "a + b",
+    "z": "z ^ ((a + b) >> 3)"
+   }
+  }
+ ]
+}

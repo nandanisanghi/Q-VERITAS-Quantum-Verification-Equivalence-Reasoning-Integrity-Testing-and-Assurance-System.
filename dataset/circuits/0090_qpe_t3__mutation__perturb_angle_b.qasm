@@ -1,0 +1,17 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[4];
+x q[3];
+h q[0];
+h q[1];
+h q[2];
+cu1(1/4*pi) q[0],q[3];
+cu1(1/2*pi) q[1],q[3];
+cu1(1*pi) q[2],q[3];
+swap q[0],q[2];
+h q[0];
+cu1(-1.82359750521) q[1],q[0];
+h q[1];
+cu1(-1/4*pi) q[2],q[0];
+cu1(-1/2*pi) q[2],q[1];
+h q[2];

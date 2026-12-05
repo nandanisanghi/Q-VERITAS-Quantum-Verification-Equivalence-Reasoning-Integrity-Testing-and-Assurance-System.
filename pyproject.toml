@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q-veritas"
+version = "1.0.0"
+description = "Automated multi-level formal verification of quantum algorithms and semantic-preserving circuit transformations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.24", "scipy>=1.10", "sympy>=1.12", "z3-solver>=4.12", "qiskit>=1.0",
+  "pyzx>=0.8", "fastapi>=0.100", "uvicorn>=0.23",
+]
+
+[project.optional-dependencies]
+mqt = ["mqt.qcec>=2.0"]
+qasm3 = ["qiskit-qasm3-import"]
+dev = ["pytest>=7", "httpx"]
+
+[project.scripts]
+qveritas = "qveritas.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qveritas*"]
+
+[tool.setuptools.package-data]
+qveritas = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

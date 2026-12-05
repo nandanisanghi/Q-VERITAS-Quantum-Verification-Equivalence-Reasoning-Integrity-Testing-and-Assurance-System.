@@ -1,0 +1,37 @@
+{
+ "name": "ghz4",
+ "num_qubits": 4,
+ "description": "GHZ state (|0..0> + |1..1>)/sqrt2",
+ "properties": [
+  {
+   "type": "state",
+   "input": "0000",
+   "expected": {
+    "0000": "1/sqrt(2)",
+    "1111": "1/sqrt(2)"
+   }
+  },
+  {
+   "type": "distribution",
+   "input": "0000",
+   "expected": {
+    "0000": 0.5,
+    "1111": 0.5
+   }
+  },
+  {
+   "type": "entanglement",
+   "input": "0000",
+   "subsystem": [
+    0
+   ],
+   "expect": "entangled"
+  },
+  {
+   "type": "expectation",
+   "input": "0000",
+   "observable": "XXXX",
+   "value": 1
+  }
+ ]
+}

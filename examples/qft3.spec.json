@@ -1,0 +1,142 @@
+{
+ "name": "qft3",
+ "num_qubits": 3,
+ "description": "Exact QFT amplitudes for computational-basis inputs",
+ "properties": [
+  {
+   "type": "state",
+   "input": "000",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*0/8)/sqrt(8)",
+    "010": "exp(2*pi*I*0/8)/sqrt(8)",
+    "011": "exp(2*pi*I*0/8)/sqrt(8)",
+    "100": "exp(2*pi*I*0/8)/sqrt(8)",
+    "101": "exp(2*pi*I*0/8)/sqrt(8)",
+    "110": "exp(2*pi*I*0/8)/sqrt(8)",
+    "111": "exp(2*pi*I*0/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "001",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*1/8)/sqrt(8)",
+    "010": "exp(2*pi*I*2/8)/sqrt(8)",
+    "011": "exp(2*pi*I*3/8)/sqrt(8)",
+    "100": "exp(2*pi*I*4/8)/sqrt(8)",
+    "101": "exp(2*pi*I*5/8)/sqrt(8)",
+    "110": "exp(2*pi*I*6/8)/sqrt(8)",
+    "111": "exp(2*pi*I*7/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "010",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*2/8)/sqrt(8)",
+    "010": "exp(2*pi*I*4/8)/sqrt(8)",
+    "011": "exp(2*pi*I*6/8)/sqrt(8)",
+    "100": "exp(2*pi*I*0/8)/sqrt(8)",
+    "101": "exp(2*pi*I*2/8)/sqrt(8)",
+    "110": "exp(2*pi*I*4/8)/sqrt(8)",
+    "111": "exp(2*pi*I*6/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "011",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*3/8)/sqrt(8)",
+    "010": "exp(2*pi*I*6/8)/sqrt(8)",
+    "011": "exp(2*pi*I*1/8)/sqrt(8)",
+    "100": "exp(2*pi*I*4/8)/sqrt(8)",
+    "101": "exp(2*pi*I*7/8)/sqrt(8)",
+    "110": "exp(2*pi*I*2/8)/sqrt(8)",
+    "111": "exp(2*pi*I*5/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "100",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*4/8)/sqrt(8)",
+    "010": "exp(2*pi*I*0/8)/sqrt(8)",
+    "011": "exp(2*pi*I*4/8)/sqrt(8)",
+    "100": "exp(2*pi*I*0/8)/sqrt(8)",
+    "101": "exp(2*pi*I*4/8)/sqrt(8)",
+    "110": "exp(2*pi*I*0/8)/sqrt(8)",
+    "111": "exp(2*pi*I*4/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "101",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*5/8)/sqrt(8)",
+    "010": "exp(2*pi*I*2/8)/sqrt(8)",
+    "011": "exp(2*pi*I*7/8)/sqrt(8)",
+    "100": "exp(2*pi*I*4/8)/sqrt(8)",
+    "101": "exp(2*pi*I*1/8)/sqrt(8)",
+    "110": "exp(2*pi*I*6/8)/sqrt(8)",
+    "111": "exp(2*pi*I*3/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "110",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*6/8)/sqrt(8)",
+    "010": "exp(2*pi*I*4/8)/sqrt(8)",
+    "011": "exp(2*pi*I*2/8)/sqrt(8)",
+    "100": "exp(2*pi*I*0/8)/sqrt(8)",
+    "101": "exp(2*pi*I*6/8)/sqrt(8)",
+    "110": "exp(2*pi*I*4/8)/sqrt(8)",
+    "111": "exp(2*pi*I*2/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "state",
+   "input": "111",
+   "expected": {
+    "000": "exp(2*pi*I*0/8)/sqrt(8)",
+    "001": "exp(2*pi*I*7/8)/sqrt(8)",
+    "010": "exp(2*pi*I*6/8)/sqrt(8)",
+    "011": "exp(2*pi*I*5/8)/sqrt(8)",
+    "100": "exp(2*pi*I*4/8)/sqrt(8)",
+    "101": "exp(2*pi*I*3/8)/sqrt(8)",
+    "110": "exp(2*pi*I*2/8)/sqrt(8)",
+    "111": "exp(2*pi*I*1/8)/sqrt(8)"
+   },
+   "up_to_global_phase": false
+  },
+  {
+   "type": "distribution",
+   "input": "000",
+   "expected": {
+    "000": 0.125,
+    "001": 0.125,
+    "010": 0.125,
+    "011": 0.125,
+    "100": 0.125,
+    "101": 0.125,
+    "110": 0.125,
+    "111": 0.125
+   },
+   "tolerance": 1e-09
+  }
+ ]
+}

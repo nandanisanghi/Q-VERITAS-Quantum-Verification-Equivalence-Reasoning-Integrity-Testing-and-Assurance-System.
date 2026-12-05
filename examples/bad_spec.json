@@ -1,0 +1,10 @@
+{
+ "name": "contradictory-spec",
+ "num_qubits": 2,
+ "properties": [
+  {"type": "state", "input": "00", "expected": {"00": "1/2", "11": "1/2"}},
+  {"type": "probability", "input": "00", "outcome": "00", "op": ">=", "value": 0.9},
+  {"type": "probability", "input": "00", "outcome": "00", "op": "<=", "value": 0.2},
+  {"type": "classical_function", "registers": {"a": [0, 1]}, "mapping": {"a": "a * 2"}}
+ ]
+}

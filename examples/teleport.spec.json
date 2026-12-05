@@ -1,0 +1,31 @@
+{
+ "name": "teleport",
+ "num_qubits": 3,
+ "description": "Qubit 2 ends in the input state of qubit 0 for X/Y/Z eigenstates",
+ "properties": [
+  {
+   "type": "expectation",
+   "input": "00+",
+   "observable": "XII",
+   "value": 1
+  },
+  {
+   "type": "expectation",
+   "input": "00r",
+   "observable": "YII",
+   "value": 1
+  },
+  {
+   "type": "expectation",
+   "input": "001",
+   "observable": "ZII",
+   "value": -1
+  },
+  {
+   "type": "expectation",
+   "input": "000",
+   "observable": "ZII",
+   "value": 1
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q-VERITAS</title>
+<style>
+:root{--bg:#0f1419;--panel:#161d25;--ink:#e6edf3;--mute:#8b98a5;--line:#26313d;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--panel:#fff;--ink:#1f2328;--mute:#59636e;--line:#d1d9e0;--ok:#1a7f37;--bad:#cf222e;--warn:#9a6700;--acc:#0969da}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:18px;margin:0}header .mute{font-size:12px}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:none;border:1px solid transparent;color:var(--mute);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{color:var(--ink);border-color:var(--line);background:var(--bg)}
+main{max-width:1280px;margin:0 auto;padding:18px 24px 60px}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+textarea,input,select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.45 ui-monospace,Consolas,monospace}
+textarea{min-height:200px;resize:vertical}input[type=checkbox]{width:auto}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 16px;font:600 13px ui-sans-serif,system-ui;cursor:pointer}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:wait}
+.chips label{display:inline-flex;gap:6px;align-items:center;text-transform:none;font-weight:400;color:var(--ink);margin:2px 12px 2px 0;font-size:13px}
+iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid}
+.equivalent,.true{color:var(--ok);border-color:var(--ok)}.not_equivalent,.false{color:var(--bad);border-color:var(--bad)}
+.unknown,.probably_equivalent{color:var(--warn);border-color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;max-height:360px;font:12px/1.45 ui-monospace,Consolas,monospace}
+.err{color:var(--bad);white-space:pre-wrap}.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Q-VERITAS</h1><div class="mute">Multi-level formal verification of quantum algorithms</div></div>
+  <nav>
+    <button data-tab="verify" class="on">Verify</button>
+    <button data-tab="equiv">Equivalence</button>
+    <button data-tab="cert">Certificates</button>
+  </nav>
+</header>
+<main>
+<section id="tab-verify">
+  <div class="row">
+    <div style="flex:1 1 220px"><label for="alg">Algorithm template</label><select id="alg"></select></div>
+    <div style="flex:1 1 220px"><label for="algargs">Parameters (JSON)</label><input id="algargs" value="{}"></div>
+    <div style="align-self:flex-end"><button class="btn sec" id="load">Load circuit + generated spec</button></div>
+    <div style="align-self:flex-end"><button class="btn sec" id="mutate" title="Replace the implementation with a randomly mutated version">Inject a bug</button></div>
+  </div>
+  <div class="grid">
+    <div><label for="qasm">Implementation (OpenQASM 2/3)</label><textarea id="qasm" spellcheck="false"></textarea></div>
+    <div><label for="spec">Specification (JSON)</label><textarea id="spec" spellcheck="false"></textarea></div>
+  </div>
+  <label for="ref">Reference circuit (optional, OpenQASM) — checked for unitary equivalence</label>
+  <textarea id="ref" spellcheck="false" style="min-height:70px"></textarea>
+  <label>Compiler passes to translation-validate</label>
+  <div class="chips" id="passes">
+    <label><input type="checkbox" value="rewrite" checked>certified rewrite</label>
+    <label><input type="checkbox" value="decompose">decompose to Clifford+T</label>
+    <label><input type="checkbox" value="flip_cx">flip CNOTs</label>
+    <label><input type="checkbox" value="qiskit:O1">Qiskit O1</label>
+    <label><input type="checkbox" value="qiskit:O3" checked>Qiskit O3</label>
+    <label><input type="checkbox" value="rewrite:bug=commute_z_through_cx_target">buggy optimiser (Z through CNOT target)</label>
+    <label><input type="checkbox" value="rewrite:bug=merge_rotation_sign">buggy optimiser (rotation sign)</label>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="run">Run verification</button>
+    <button class="btn sec hidden" id="dlhtml">Download HTML report</button>
+    <button class="btn sec hidden" id="dljson">Download JSON</button>
+    <span id="vstatus" class="mute"></span>
+  </div>
+  <div id="verr" class="err"></div>
+  <iframe id="report" title="Verification report" class="hidden"></iframe>
+</section>
+
+<section id="tab-equiv" class="hidden">
+  <div class="grid">
+    <div><label for="qa">Circuit A</label><textarea id="qa" spellcheck="false"></textarea></div>
+    <div><label for="qb">Circuit B</label><textarea id="qb" spellcheck="false"></textarea></div>
+  </div>
+  <label>Methods (none selected = automatic portfolio)</label>
+  <div class="chips" id="methods"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="erun">Check equivalence</button>
+    <button class="btn sec hidden" id="dlcert">Download certificate</button><span id="estatus" class="mute"></span></div>
+  <div id="eerr" class="err"></div>
+  <div id="eout"></div>
+</section>
+
+<section id="tab-cert" class="hidden">
+  <p class="mute">Paste a Q-VERITAS proof certificate. The checker recomputes circuit hashes and re-validates the evidence
+    (rewrite-chain replay against the trusted rule base, SMT re-derivation and re-solving, exact D[ω] recomputation, or counterexample re-simulation).</p>
+  <textarea id="cjson" spellcheck="false" style="min-height:320px"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="crun">Validate certificate</button></div>
+  <div id="cout"></div>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lastReport = null, lastHtml = null, lastCert = null;
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  ["verify","equiv","cert"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+});
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({detail: r.statusText}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; a.click();
+}
+
+async function init() {
+  const algs = await api("/api/algorithms");
+  $("#alg").innerHTML = algs.map(a => `<option value="${esc(a.name)}" data-params='${esc(JSON.stringify(a.params))}'>${esc(a.name)} — ${esc(a.description)}</option>`).join("");
+  $("#alg").onchange = () => { $("#algargs").value = $("#alg").selectedOptions[0].dataset.params; };
+  $("#alg").value = "ghz"; $("#alg").onchange();
+  const info = await api("/api/info");
+  $("#methods").innerHTML = info.methods.map(m => `<label><input type="checkbox" value="${esc(m)}">${esc(m)}</label>`).join("");
+  await loadAlg();
+}
+async function loadAlg() {
+  $("#verr").textContent = "";
+  try {
+    const g = await api("/api/generate", {algorithm: $("#alg").value, args: JSON.parse($("#algargs").value || "{}")});
+    $("#qasm").value = g.qasm; $("#spec").value = JSON.stringify(g.spec, null, 1);
+    if (!$("#qa").value) { $("#qa").value = g.qasm; $("#qb").value = g.qasm; }
+  } catch (e) { $("#verr").textContent = e.message; }
+}
+$("#load").onclick = loadAlg;
+$("#mutate").onclick = async () => {
+  try {
+    const m = await api("/api/mutate", {qasm: $("#qasm").value, seed: Math.floor(Math.random() * 1e6)});
+    $("#ref").value = $("#ref").value || $("#qasm").value;
+    $("#qasm").value = m.qasm; $("#vstatus").textContent = `Injected mutation: ${m.kind} (original kept as reference)`;
+  } catch (e) { $("#verr").textContent = e.message; }
+};
+$("#run").onclick = async () => {
+  $("#verr").textContent = ""; $("#run").disabled = true; $("#vstatus").textContent = "Verifying…";
+  try {
+    const spec = $("#spec").value.trim() ? JSON.parse($("#spec").value) : null;
+    const passes = [...document.querySelectorAll("#passes input:checked")].map(x => x.value);
+    const r = await api("/api/verify", {qasm: $("#qasm").value, spec, reference_qasm: $("#ref").value, passes});
+    lastReport = r.report; lastHtml = r.html;
+    $("#report").srcdoc = r.html; $("#report").classList.remove("hidden");
+    $("#dlhtml").classList.remove("hidden"); $("#dljson").classList.remove("hidden");
+    $("#vstatus").textContent = `${r.report.verdict} in ${r.report.time.toFixed(2)} s`;
+  } catch (e) { $("#verr").textContent = e.message; $("#vstatus").textContent = ""; }
+  $("#run").disabled = false;
+};
+$("#dlhtml").onclick = () => download("qveritas-report.html", lastHtml, "text/html");
+$("#dljson").onclick = () => download("qveritas-report.json", JSON.stringify(lastReport, null, 1), "application/json");
+
+$("#erun").onclick = async () => {
+  $("#eerr").textContent = ""; $("#eout").innerHTML = ""; $("#erun").disabled = true; $("#estatus").textContent = "Checking…";
+  try {
+    const methods = [...document.querySelectorAll("#methods input:checked")].map(x => x.value);
+    const r = await api("/api/equivalence", {qasm_a: $("#qa").value, qasm_b: $("#qb").value, methods: methods.length ? methods : null});
+    const res = r.result; lastCert = r.certificate || null;
+    $("#dlcert").classList.toggle("hidden", !lastCert);
+    let h = `<div class="card"><span class="badge ${esc(res.verdict)}">${esc(res.verdict)}</span>
+      &nbsp; method <code>${esc(res.method)}</code> · evidence <b>${esc(res.evidence)}</b> · ${(res.time*1000).toFixed(1)} ms
+      <div class="mute">A: ${r.a.num_qubits} qubits, ${r.a.num_gates} gates · B: ${r.b.num_qubits} qubits, ${r.b.num_gates} gates</div>`;
+    if (r.certificate_check) h += `<div>Certificate (<code>${esc(r.certificate.evidence.kind)}</code>): <span class="badge ${r.certificate_check.valid}">${r.certificate_check.valid ? "valid" : "invalid"}</span> <span class="mute">${esc(r.certificate_check.reason)}</span></div>`;
+    h += `</div><div class="card"><b>Attempts</b><table><tr><th>Method</th><th>Result</th><th>Time</th><th>Notes</th></tr>` +
+      res.attempts.map(a => `<tr><td><code>${esc(a.method)}</code></td><td>${esc(a.equivalent)}</td><td>${(a.time*1000).toFixed(1)} ms</td><td class="mute">${esc(a.reason || a.error || "")}</td></tr>`).join("") + `</table></div>`;
+    if (res.counterexample) h += `<div class="card"><b>Counterexample</b><pre>${esc(JSON.stringify(res.counterexample, null, 1))}</pre></div>`;
+    if (res.localization && res.localization.length) h += `<div class="card"><b>Likely fault locations (gate diff)</b><pre>${esc(JSON.stringify(res.localization, null, 1))}</pre></div>`;
+    $("#eout").innerHTML = h; $("#estatus").textContent = "";
+  } catch (e) { $("#eerr").textContent = e.message; $("#estatus").textContent = ""; }
+  $("#erun").disabled = false;
+};
+$("#dlcert").onclick = () => download("qveritas-certificate.json", JSON.stringify(lastCert, null, 1), "application/json");
+
+$("#crun").onclick = async () => {
+  $("#cout").innerHTML = "";
+  try {
+    const r = await api("/api/certificate/check", {certificate: JSON.parse($("#cjson").value)});
+    $("#cout").innerHTML = `<div class="card"><span class="badge ${r.valid}">${r.valid ? "VALID" : "INVALID"}</span> <span class="mute">${esc(r.reason)}</span><pre>${esc(JSON.stringify(r, null, 1))}</pre></div>`;
+  } catch (e) { $("#cout").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+};
+init().catch(e => { $("#verr").textContent = "Could not reach the Q-VERITAS API: " + e.message; });
+</script>
+</body>
+</html>

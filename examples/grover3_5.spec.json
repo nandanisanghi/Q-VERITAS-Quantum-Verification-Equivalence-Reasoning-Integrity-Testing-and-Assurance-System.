@@ -1,0 +1,22 @@
+{
+ "name": "grover3_5",
+ "num_qubits": 3,
+ "description": "After 2 iterations, P(marked) = sin^2((2k+1) asin(1/sqrt N)) = 0.945313",
+ "properties": [
+  {
+   "type": "probability",
+   "input": "000",
+   "outcome": "101",
+   "op": ">=",
+   "value": 0.945312499
+  },
+  {
+   "type": "probability",
+   "input": "000",
+   "outcome": "101",
+   "op": "==",
+   "value": 0.9453125000000001,
+   "tolerance": 1e-09
+  }
+ ]
+}

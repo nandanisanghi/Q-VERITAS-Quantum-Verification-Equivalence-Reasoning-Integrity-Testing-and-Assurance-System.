@@ -1,0 +1,552 @@
+{
+ "metrics": {
+  "stimuli": {
+   "applicable": 287,
+   "decided": 287,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 153,
+   "tn": 134,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.06081716445993082,
+   "median_time": 0.03658910000012838,
+   "p95_time": 0.18437734000003728,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 153,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 83
+  },
+  "smt-phase-polynomial": {
+   "applicable": 40,
+   "decided": 40,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 22,
+   "tn": 18,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.26922700250000275,
+   "median_time": 0.012539100000026338,
+   "p95_time": 1.0474901450000353,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 40,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 59
+  },
+  "smt-reversible": {
+   "applicable": 34,
+   "decided": 34,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 28,
+   "tn": 6,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.016734082352941722,
+   "median_time": 0.01612314999999853,
+   "p95_time": 0.029402535000019724,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 34,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 37
+  },
+  "exact": {
+   "applicable": 227,
+   "decided": 227,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 126,
+   "tn": 101,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.24566029383260127,
+   "median_time": 0.0543907000001127,
+   "p95_time": 1.1694797999999533,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 227,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 149
+  },
+  "dd": {
+   "applicable": 287,
+   "decided": 287,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 153,
+   "tn": 134,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.15954691742159707,
+   "median_time": 0.05238920000010694,
+   "p95_time": 0.5072703999999018,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 153,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 228
+  },
+  "zx": {
+   "applicable": 287,
+   "decided": 117,
+   "inconclusive": 170,
+   "coverage": 0.4076655052264808,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 0.4076655052264808,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 0,
+   "tn": 117,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.13156718048781138,
+   "median_time": 0.05900789999986955,
+   "p95_time": 0.44414014000001284,
+   "counterexample_success": null,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 117,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 149
+  },
+  "dense": {
+   "applicable": 287,
+   "decided": 287,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 153,
+   "tn": 134,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.14758688362369626,
+   "median_time": 0.013605900000129623,
+   "p95_time": 0.8096775700000307,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 153,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 228
+  },
+  "portfolio": {
+   "applicable": 287,
+   "decided": 287,
+   "inconclusive": 0,
+   "coverage": 1.0,
+   "accuracy": 1.0,
+   "accuracy_over_applicable": 1.0,
+   "false_positive_rate": 0.0,
+   "false_negative_rate": 0.0,
+   "tp": 153,
+   "tn": 134,
+   "fp": 0,
+   "fn": 0,
+   "mean_time": 0.10691828501742079,
+   "median_time": 0.03491929999995591,
+   "p95_time": 0.3427022200001147,
+   "counterexample_success": 1.0,
+   "certificate_validation_rate": 1.0,
+   "formal_certificates": 258,
+   "max_verified_qubits": 8,
+   "max_verified_gates": 228
+  }
+ },
+ "scalability": {
+  "methods": [
+   "stimuli",
+   "exact",
+   "dd",
+   "zx",
+   "dense",
+   "smt-phase-polynomial"
+  ],
+  "width": [
+   {
+    "num_qubits": 4,
+    "gates_a": 41,
+    "gates_b": 62,
+    "results": {
+     "stimuli": {
+      "time": 0.11236459999986437,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 0.10031580000008944,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dd": {
+      "time": 0.07134739999992235,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.04496570000014799,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": {
+      "time": 0.00418479999984811,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 8,
+    "gates_a": 85,
+    "gates_b": 141,
+    "results": {
+     "stimuli": {
+      "time": 0.28124509999997827,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 5.830455000000029,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dd": {
+      "time": 0.30162990000007994,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.11153939999985596,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": {
+      "time": 0.8342627999998058,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 12,
+    "gates_a": 129,
+    "gates_b": 223,
+    "results": {
+     "stimuli": {
+      "time": 0.7021959000001061,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": null,
+     "dd": {
+      "time": 0.749289699999963,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.23288410000009208,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 16,
+    "gates_a": 173,
+    "gates_b": 299,
+    "results": {
+     "stimuli": {
+      "time": 9.523064299999987,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": null,
+     "dd": {
+      "time": 1.2249683000000005,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.3749720000000707,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 24,
+    "gates_a": 261,
+    "gates_b": 460,
+    "results": {
+     "stimuli": null,
+     "exact": null,
+     "dd": {
+      "time": 2.601884600000176,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.5065174999999726,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 32,
+    "gates_a": 349,
+    "gates_b": 622,
+    "results": {
+     "stimuli": null,
+     "exact": null,
+     "dd": {
+      "time": 4.335022600000002,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.886697599999934,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 48,
+    "gates_a": 525,
+    "gates_b": 942,
+    "results": {
+     "stimuli": null,
+     "exact": null,
+     "dd": {
+      "time": 11.313099100000045,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 1.686200799999824,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "num_qubits": 64,
+    "gates_a": 701,
+    "gates_b": 1262,
+    "results": {
+     "stimuli": null,
+     "exact": null,
+     "dd": {
+      "time": 17.472217499999942,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 2.6448026999999,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": null,
+     "smt-phase-polynomial": null
+    }
+   }
+  ],
+  "depth": [
+   {
+    "layers": 10,
+    "depth": 22,
+    "gates_a": 131,
+    "gates_b": 226,
+    "results": {
+     "stimuli": {
+      "time": 0.33869290000006913,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 5.337425200000098,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dd": {
+      "time": 0.468793499999947,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 0.28930130000003373,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": {
+      "time": 0.8919323000000077,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "layers": 50,
+    "depth": 102,
+    "gates_a": 591,
+    "gates_b": 1031,
+    "results": {
+     "stimuli": {
+      "time": 1.3341609999999946,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 20.192034199999853,
+      "verdict": "unknown",
+      "correct": false
+     },
+     "dd": {
+      "time": 1.912346899999875,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": {
+      "time": 4.943042999999989,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "dense": {
+      "time": 5.654059700000062,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "layers": 100,
+    "depth": 202,
+    "gates_a": 1166,
+    "gates_b": 2047,
+    "results": {
+     "stimuli": {
+      "time": 3.0948889999999665,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 20.3232316000001,
+      "verdict": "unknown",
+      "correct": false
+     },
+     "dd": {
+      "time": 4.378382500000043,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": null,
+     "dense": {
+      "time": 10.409563899999966,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "layers": 200,
+    "depth": 402,
+    "gates_a": 2316,
+    "gates_b": 4090,
+    "results": {
+     "stimuli": {
+      "time": 7.158635799999956,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 20.73855760000015,
+      "verdict": "unknown",
+      "correct": false
+     },
+     "dd": {
+      "time": 12.19222149999996,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": null,
+     "dense": {
+      "time": 22.896272999999837,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   },
+   {
+    "layers": 400,
+    "depth": 802,
+    "gates_a": 4616,
+    "gates_b": 8143,
+    "results": {
+     "stimuli": {
+      "time": 17.20805919999998,
+      "verdict": "probably_equivalent",
+      "correct": true
+     },
+     "exact": {
+      "time": 21.791938699999946,
+      "verdict": "unknown",
+      "correct": false
+     },
+     "dd": {
+      "time": 15.258916599999793,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "zx": null,
+     "dense": {
+      "time": 33.38020210000013,
+      "verdict": "equivalent",
+      "correct": true
+     },
+     "smt-phase-polynomial": null
+    }
+   }
+  ]
+ }
+}
